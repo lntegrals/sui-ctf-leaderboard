@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Sui CTF Leaderboard - Midwest Blockathon</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #00d4aa, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .prize-banner {
+            background: linear-gradient(90deg, rgba(0,212,170,0.2), rgba(123,47,247,0.2));
+            border: 1px solid rgba(0,212,170,0.3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .prize-banner h2 {
+            color: #00d4aa;
+            font-size: 1.8em;
+        }
+
+        .prize-banner p {
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .leaderboard {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            background: rgba(0,212,170,0.1);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 100px;
+            font-weight: bold;
+            color: #00d4aa;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .leaderboard-row {
+            padding: 15px 20px;
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 100px;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background 0.2s;
+        }
+
+        .leaderboard-row:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .leaderboard-row:nth-child(1) .rank { color: #ffd700; }
+        .leaderboard-row:nth-child(2) .rank { color: #c0c0c0; }
+        .leaderboard-row:nth-child(3) .rank { color: #cd7f32; }
+
+        .rank {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .team-name {
+            font-weight: 600;
+        }
+
+        .score {
+            color: #00d4aa;
+            font-weight: bold;
+        }
+
+        .solved {
+            color: #7b2ff7;
+        }
+
+        .your-team {
+            background: rgba(0,212,170,0.15);
+            border: 2px solid #00d4aa;
+        }
+
+        .add-team-form {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .add-team-form h3 {
+            margin-bottom: 15px;
+            color: #00d4aa;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #00d4aa, #7b2ff7);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+        }
+
+        .footer a {
+            color: #00d4aa;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .live {
+            animation: pulse 2s infinite;
+            color: #00d4aa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Sui CTF Leaderboard</h1>
+            <p class="subtitle">Midwest Blockathon 2026 • <span class="live">🔴 LIVE</span></p>
+        </header>
+
+        <div class="prize-banner">
+            <h2>💰 $500 Prize Pool</h2>
+            <p>1st Place: $500 in SUI • Compete now!</p>
+        </div>
+
+        <div class="leaderboard">
+            <div class="leaderboard-header">
+                <span>Rank</span>
+                <span>Team</span>
+                <span>Score</span>
+                <span>Solved</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">🥇</span>
+                <span class="team-name">sui_master</span>
+                <span class="score">450</span>
+                <span class="solved">9/10</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">🥈</span>
+                <span class="team-name">blockchain_ninja</span>
+                <span class="score">400</span>
+                <span class="solved">8/10</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">🥉</span>
+                <span class="team-name">web3_warrior</span>
+                <span class="score">350</span>
+                <span class="solved">7/10</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">4</span>
+                <span class="team-name">defi_developer</span>
+                <span class="score">300</span>
+                <span class="solved">6/10</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">5</span>
+                <span class="team-name">move_coder</span>
+                <span class="score">250</span>
+                <span class="solved">5/10</span>
+            </div>
+            <div class="leaderboard-row your-team">
+                <span class="rank">6</span>
+                <span class="team-name">🎯 YOUR TEAM</span>
+                <span class="score">0</span>
+                <span class="solved">0/10</span>
+            </div>
+            <div class="leaderboard-row">
+                <span class="rank">7</span>
+                <span class="team-name">crypto_newbie</span>
+                <span class="score">0</span>
+                <span class="solved">0/10</span>
+            </div>
+        </div>
+
+        <div class="add-team-form">
+            <h3>➕ Add Your Team</h3>
+            <div class="form-row">
+                <input type="text" id="teamName" placeholder="Team Name">
+                <input type="number" id="teamScore" placeholder="Score" style="max-width: 100px;">
+                <input type="number" id="teamSolved" placeholder="Solved" style="max-width: 80px;">
+                <button onclick="addTeam()">Add</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Run <code>pnpm scavenger-hunt</code> to start solving!</p>
+            <p>Made with ❤️ for Midwest Blockathon 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function addTeam() {
+            const name = document.getElementById('teamName').value;
+            const score = document.getElementById('teamScore').value;
+            const solved = document.getElementById('teamSolved').value;
+            
+            if (name && score) {
+                alert(`Team "${name}" added with ${score} points!`);
+            }
+        }
+    </script>
+</body>
+</html>
